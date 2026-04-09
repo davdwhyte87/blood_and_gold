@@ -15,11 +15,11 @@ TagManager:
   - Water
   - UI
   - Ground
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - PlayerGun
+  - enemy_head
+  - enemy_body
+  - ZombieHand
   - 
   - 
   - 

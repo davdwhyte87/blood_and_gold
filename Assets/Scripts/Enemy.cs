@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IDamageable
 {
 
     [Header("References")]
@@ -30,7 +30,7 @@ public class Enemy : MonoBehaviour
     private Collider hitCollider;
     private Animator animator;
     private Player playerScript;
-    
+    private int zombieHandLayer;
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -45,6 +45,8 @@ public class Enemy : MonoBehaviour
         {
             rb.isKinematic = true;
         }
+
+        zombieHandLayer = LayerMask.NameToLayer("ZombieHand");
     }
 
     
@@ -142,6 +144,20 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+       
+        if (currentHealth <= 0)
+        {
+            Die1();
+        }
+        else
+        {
+            animator.SetTrigger("Hit");
+        }
+    }
+
     private void Die(Vector3 hitPoint, Vector3 hitNormal)
     {
         agent.isStopped = true;
@@ -178,6 +194,10 @@ public class Enemy : MonoBehaviour
 
     private void Die1()
     {
+        agent.isStopped = true;
+        isDead = true;
+        //GetComponent<Animator>().enabled = false;
+
         if (currentHealth <= 0 && isHead)
         {
             animator.SetTrigger("HDead");
@@ -194,6 +214,13 @@ public class Enemy : MonoBehaviour
             animator.SetTrigger("Hit");
             //animator.ResetTrigger("Hit");
             return;
+        }
+
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider col in colliders)
+        {
+            if (col.gameObject.layer == zombieHandLayer)
+                col.enabled = false;
         }
 
     }

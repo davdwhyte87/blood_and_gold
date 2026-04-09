@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class ShooterEnemy : MonoBehaviour
+public class ShooterEnemy : MonoBehaviour, IDamageable
 {
     [Header("References")]
     public Transform player;
@@ -11,7 +11,8 @@ public class ShooterEnemy : MonoBehaviour
     public AudioClip shootSound;
     public AudioClip hurtSound;
     public AudioClip deathSound;
-
+    [SerializeField] private ParticleSystem _muzzleFlash;
+    [SerializeField] private Light _muzzleLight;
     private NavMeshAgent agent;
     private Animator animator;
     private Player playerHealth;           // Player's health script
@@ -136,6 +137,12 @@ public class ShooterEnemy : MonoBehaviour
         animator?.SetBool("Aim", true);
         if (audioSource && shootSound)
             audioSource.PlayOneShot(shootSound);
+        
+        // Muzzle flash
+        if (_muzzleFlash)
+            _muzzleFlash.Play();
+        if (_muzzleLight)
+            _muzzleLight.enabled = true;
 
         // Calculate spread
         Vector3 aimDir = (player.position + Vector3.up * 0.3f - gunMuzzle.position).normalized;
@@ -190,10 +197,13 @@ public class ShooterEnemy : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+
         if (isDead) return;
         currentHealth -= damage;
+        Debug.Log($"Enemy took {damage} damage, current health: {currentHealth}");
         if (audioSource && hurtSound) audioSource.PlayOneShot(hurtSound);
-        animator?.SetTrigger("Hit");
+       // animator.SetTrigger("HitBullet");
+
 
         if (currentHealth <= 0)
             Die();
@@ -201,17 +211,18 @@ public class ShooterEnemy : MonoBehaviour
 
     void Die()
     {
+        animator?.SetTrigger("Die1");
         isDead = true;
         agent.isStopped = true;
-        animator?.SetTrigger("Death");
+       
         if (audioSource && deathSound) audioSource.PlayOneShot(deathSound);
 
         // Ragdoll (optional)
-        Rigidbody[] rbs = GetComponentsInChildren<Rigidbody>();
-        foreach (Rigidbody rb in rbs) rb.isKinematic = false;
-        GetComponent<Collider>().enabled = false;
+        //Rigidbody[] rbs = GetComponentsInChildren<Rigidbody>();
+        //foreach (Rigidbody rb in rbs) rb.isKinematic = false;
+        //GetComponent<Collider>().enabled = false;
 
-        Destroy(gameObject, 5f);
+        //Destroy(gameObject, 5f);
     }
 
     // Visual helpers

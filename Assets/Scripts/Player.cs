@@ -80,7 +80,7 @@ public class Player : MonoBehaviour
 
 
     private HitReaction hitReaction;
-
+    private int zombieHandLayer;
     
     private void Awake()
     {
@@ -106,6 +106,7 @@ public class Player : MonoBehaviour
         UpdateHealth?.Invoke();
         bloodMark.enabled = false;
         hitReaction = GetComponent<HitReaction>();
+        zombieHandLayer = LayerMask.NameToLayer("ZombieHand");
     }
 
     private void OnEnable()
@@ -246,7 +247,7 @@ public class Player : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         // Check if the entering collider belongs to the zombie's hand
-        if (other.CompareTag("zombie_hand"))
+        if (other.gameObject.layer == zombieHandLayer)
         {
             // Apply damage only after cooldown
             if (Time.time - lastDamageTime >= damageCooldown)
@@ -265,7 +266,7 @@ public class Player : MonoBehaviour
     {
         // Existing code
         _animator.SetTrigger("Hit");
-        currentHealth -= 5;
+        currentHealth -= 10;
         Debug.Log($"current player health {currentHealth}");
 
         // Show blood effect on screen
@@ -282,7 +283,10 @@ public class Player : MonoBehaviour
         if (currentHealth <= 0)
         {
             isDead = true;
-            _animator.SetTrigger("Die1");
+            if(hasRiffle)
+                _animator.SetTrigger("Die1");
+            else
+                _animator.SetTrigger("DieNW");
         }
 
         GameEvents.TriggerHealthChanged();

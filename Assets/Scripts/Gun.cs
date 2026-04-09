@@ -45,13 +45,17 @@ public class Gun : MonoBehaviour
     private int maxAmmo = 30;
     private int carriedAmmo = 90;
     private int maxCarriedAmmo = 120;
-
+    private int headLayer;
+    private int bodyLayer;
 
     private void Start()
     {
         _muzzleLight.enabled = false;
         currentAmmo = maxAmmo;
         carriedAmmo = maxCarriedAmmo;
+
+        headLayer = LayerMask.NameToLayer("enemy_head");
+        bodyLayer = LayerMask.NameToLayer("enemy_body");
     }
     private void Awake()
     {
@@ -90,7 +94,11 @@ public class Gun : MonoBehaviour
         {
             Ray ray = new Ray(_virtualCamera.transform.position, _virtualCamera.transform.forward);
 
-            if (Physics.Raycast(ray, out RaycastHit hit, _aimDistance, _aimLayers))
+            int playerLayer = LayerMask.NameToLayer("Player");
+            int playerGunLayer = LayerMask.NameToLayer("PlayerGun");
+            int aimLayerMask = ~((1 << playerLayer) | (1 << playerGunLayer));
+
+            if (Physics.Raycast(ray, out RaycastHit hit, _aimDistance, aimLayerMask))
             {
                 _aimPoint = hit.point;
             }
@@ -134,7 +142,7 @@ public class Gun : MonoBehaviour
 
     void Shoot()
     {
-        Debug.Log("Shooting!");
+        //Debug.Log("Shooting!");
         if (!_isAiming)
         {
             StopFire();
@@ -166,37 +174,49 @@ public class Gun : MonoBehaviour
             _audioSource.PlayOneShot(_shotSound);
         }
 
-        Vector3 direction = (_aimPoint - _gunMuzzle.position).normalized;
+        
+        Ray camRay = new Ray(_virtualCamera.transform.position, _virtualCamera.transform.forward);
 
-        if (Physics.Raycast(_gunMuzzle.position, direction, out RaycastHit hit, 200f))
+        int playerLayer = LayerMask.NameToLayer("Player");
+        int playerGunLayer = LayerMask.NameToLayer("PlayerGun");
+        int shootLayerMask = ~((1 << playerLayer) | (1 << playerGunLayer));
+
+        if (Physics.Raycast(camRay, out RaycastHit hit, 200f, shootLayerMask))
         {
-            Enemy enemy = hit.collider.GetComponentInParent<Enemy>();
-            Debug.Log("Hit: " + hit.collider.tag);
+            Debug.DrawLine(_gunMuzzle.position, hit.point, Color.black, 2f);
+            IDamageable enemy = hit.collider.GetComponentInParent<IDamageable>();
+            Debug.Log("Hit: " + hit.collider.gameObject.layer + hit.collider.gameObject.name);
             if (enemy != null)
             {
                 // Determine damage multiplier based on hit part
                 int multiplier = 1;
-                if (hit.collider.CompareTag("enemy_head"))
+                if (hit.collider.gameObject.layer == headLayer)
                 {
-                    multiplier = 3;
-                    enemy.TakeDamage(10 * multiplier, hit.collider, hit.point, hit.normal);
+                    multiplier = 5;
+                    //enemy.TakeDamage(10 * multiplier, hit.collider, hit.point, hit.normal);
+                    enemy.TakeDamage(50);
                 }
-                      
-                else if (hit.collider.CompareTag("enemy_body"))
-                {
-                     multiplier = 1;
-                    enemy.TakeDamage(10 * multiplier, hit.collider, hit.point, hit.normal);
-                }
-                   
 
-                
+                else if (hit.collider.gameObject.layer == bodyLayer)
+                {
+                    multiplier = 1;
+                    enemy.TakeDamage(5);
+                    // enemy.TakeDamage(10 * multiplier, hit.collider, hit.point, hit.normal);
+                }
+
+
+
             }
         }
-        _targetOffset += new Vector3(
-            Random.Range(-0.1f, 0.1f), // horizontal randomness
-            _recoilAmount,             // upward kick (use your existing _recoilAmount)
-            0f
-        );
+        else
+        {
+            Debug.DrawRay(_gunMuzzle.position, camRay.direction * 200f, Color.blue, 2f);
+        }
+            _targetOffset += new Vector3(
+                Random.Range(-0.1f, 0.1f), // horizontal randomness
+                _recoilAmount,             // upward kick (use your existing _recoilAmount)
+                0f
+            );
 
         // Clamp the vertical offset so it doesn't go too high
         _targetOffset.y = Mathf.Clamp(_targetOffset.y, 0f, _maxRecoilX);
