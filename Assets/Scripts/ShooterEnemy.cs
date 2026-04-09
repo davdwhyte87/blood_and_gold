@@ -119,7 +119,9 @@ public class ShooterEnemy : MonoBehaviour
     {
         Vector3 start = gunMuzzle.position;
         Vector3 end = player.position + Vector3.up * 0.5f; // Aim at chest/head
-        if (Physics.Linecast(start, end, out RaycastHit hit))
+        int playerGunLayer = LayerMask.NameToLayer("PlayerGun");
+        int layerMask = ~((1 << playerGunLayer) | (1 << gameObject.layer));
+        if (Physics.Linecast(start, end, out RaycastHit hit, layerMask))
         {
             Debug.DrawLine(start, hit.point, Color.red, 0.5f);
             return hit.collider.CompareTag("Player");
@@ -143,9 +145,10 @@ public class ShooterEnemy : MonoBehaviour
         Vector3 finalDir = spread * aimDir;
 
         Debug.DrawRay(gunMuzzle.position, finalDir * 200f, Color.red, 2f); // visible for 2 seconds
-
+        int playerGunLayer = LayerMask.NameToLayer("PlayerGun");
+        int layerMask = ~((1 << playerGunLayer) | (1 << gameObject.layer));
         // Raycast
-        if (Physics.Raycast(gunMuzzle.position, finalDir, out RaycastHit hit, 200f))
+        if (Physics.Raycast(gunMuzzle.position, finalDir, out RaycastHit hit, 200f, layerMask))
         {
             // Impact effect
             if (hitEffectPrefab)
