@@ -39,6 +39,13 @@ public class ShooterEnemy : MonoBehaviour, IDamageable
     private float nextAttackTime = 0f;
     private float nextPathUpdate = 0f;
 
+
+    [Header("Path Randomization")]
+    [SerializeField] private float randomOffsetRadius = 2.5f;   
+    [SerializeField] private float offsetChangeInterval = 2f;  
+    private Vector3 currentOffset;
+    private float nextOffsetTime;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -51,9 +58,15 @@ public class ShooterEnemy : MonoBehaviour, IDamageable
         currentHealth = maxHealth;
         currentAmmo = magazineSize;
 
-        agent.stoppingDistance = stoppingDistance;
+        agent.stoppingDistance = stoppingDistance + Random.Range(-1f, 1f);
         agent.updateRotation = false;      // We rotate manually for aiming
         animator.SetBool("HasRiffle", true);
+
+        nextPathUpdate = Time.time + Random.Range(0f, 1.5f);
+        currentOffset = Random.insideUnitSphere * randomOffsetRadius;
+        currentOffset.y = 0;
+        nextOffsetTime = Time.time + Random.Range(0f, offsetChangeInterval);
+
     }
 
     void Update()
@@ -72,9 +85,20 @@ public class ShooterEnemy : MonoBehaviour, IDamageable
             agent.isStopped = false;
             if (Time.time >= nextPathUpdate)
             {
-                agent.SetDestination(player.position);
+                // Refresh random offset periodically
+                if (Time.time >= nextOffsetTime)
+                {
+                    currentOffset = Random.insideUnitSphere * randomOffsetRadius;
+                    currentOffset.y = 0;
+                    nextOffsetTime = Time.time + offsetChangeInterval;
+                }
+
+                Vector3 target = player.position + currentOffset;
+                agent.SetDestination(target);
                 nextPathUpdate = Time.time + updatePathInterval;
             }
+
+            AvoidClumping();
             animator?.SetBool("Aim", false);
             animator.SetBool("Sprint", true);
             animator.SetFloat("Walk", 0.5f);
@@ -232,5 +256,24 @@ public class ShooterEnemy : MonoBehaviour, IDamageable
         Gizmos.DrawWireSphere(transform.position, attackRange);
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, stoppingDistance);
+    }
+
+    void AvoidClumping()
+    {
+        Collider[] nearby = Physics.OverlapSphere(transform.position, 2.5f);
+        Vector3 push = Vector3.zero;
+        foreach (var col in nearby)
+        {
+            if (col.gameObject == gameObject) continue;
+            if (col.TryGetComponent<ShooterEnemy>(out _))
+            {
+                Vector3 dir = transform.position - col.transform.position;
+                float dist = dir.magnitude;
+                if (dist < 2f)
+                    push += dir.normalized * (2f - dist);
+            }
+        }
+        if (push != Vector3.zero)
+            agent.velocity += push * 2f;
     }
 }

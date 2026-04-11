@@ -1686,7 +1686,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 1.5
+  m_Speed: 2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -1721,6 +1721,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3844cd1f9ba506348b86034cad0dec0b, type: 3}
   walkClips:
   - {fileID: 8300000, guid: adc33fbddb6c5a349b5a689364c28d8a, type: 3}
+  randomOffsetRadius: 2
+  offsetChangeInterval: 2
+  separationRadius: 1.5
+  separationStrength: 2
   maxHealth: 30
 --- !u!136 &121667264
 CapsuleCollider:
@@ -2817,6 +2821,135 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 218665644}
   m_Mesh: {fileID: -3373185838776543788, guid: cc94b27a34187e340ade434f2b78dc4d, type: 3}
+--- !u!1 &252998592
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 252998594}
+  - component: {fileID: 252998593}
+  m_Layer: 10
+  m_Name: Foot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &252998593
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252998592}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.095
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &252998594
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252998592}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1468383304}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &259980437
 GameObject:
   m_ObjectHideFlags: 0
@@ -4139,7 +4272,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 1.5
+  m_Speed: 2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -4174,6 +4307,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3844cd1f9ba506348b86034cad0dec0b, type: 3}
   walkClips:
   - {fileID: 8300000, guid: adc33fbddb6c5a349b5a689364c28d8a, type: 3}
+  randomOffsetRadius: 2
+  offsetChangeInterval: 2
+  separationRadius: 1.5
+  separationStrength: 2
   maxHealth: 30
 --- !u!136 &423169978
 CapsuleCollider:
@@ -4787,7 +4924,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 1.5
+  m_Speed: 2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -4822,6 +4959,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3844cd1f9ba506348b86034cad0dec0b, type: 3}
   walkClips:
   - {fileID: 8300000, guid: adc33fbddb6c5a349b5a689364c28d8a, type: 3}
+  randomOffsetRadius: 2
+  offsetChangeInterval: 2
+  separationRadius: 1.5
+  separationStrength: 2
   maxHealth: 30
 --- !u!136 &503630030
 CapsuleCollider:
@@ -5637,6 +5778,8 @@ MonoBehaviour:
   magazineSize: 30
   carriedAmmo: 90
   reloadTime: 2
+  randomOffsetRadius: 2.5
+  offsetChangeInterval: 2
 --- !u!4 &592681003 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
@@ -7470,7 +7613,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 1.5
+  m_Speed: 2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -7505,6 +7648,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3844cd1f9ba506348b86034cad0dec0b, type: 3}
   walkClips:
   - {fileID: 8300000, guid: adc33fbddb6c5a349b5a689364c28d8a, type: 3}
+  randomOffsetRadius: 2
+  offsetChangeInterval: 2
+  separationRadius: 1.5
+  separationStrength: 2
   maxHealth: 30
 --- !u!136 &808433298
 CapsuleCollider:
@@ -9781,6 +9928,9 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       insertIndex: 0
+      addedObject: {fileID: 252998594}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
+      insertIndex: 1
       addedObject: {fileID: 1128124383}
     - targetCorrespondingSourceObject: {fileID: 1852576806548013000, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       insertIndex: 0
@@ -9798,6 +9948,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1468383305}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1468383308}
     - targetCorrespondingSourceObject: {fileID: -1781356600409242780, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2102361919}
@@ -10011,7 +10164,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1082271958561512970, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_Layer
@@ -10884,7 +11037,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1082271958561512970, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_Layer
@@ -12088,7 +12241,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.189
+  m_Volume: 0.298
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -15342,6 +15495,8 @@ MonoBehaviour:
   magazineSize: 30
   carriedAmmo: 90
   reloadTime: 2
+  randomOffsetRadius: 2.5
+  offsetChangeInterval: 2
 --- !u!4 &1468383304 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
@@ -15397,6 +15552,24 @@ CapsuleCollider:
   m_Height: 1.3516412
   m_Direction: 1
   m_Center: {x: 0, y: -0.39094663, z: 0}
+--- !u!114 &1468383308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1468383300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e59079a224fbde43b20e6c3d445a7b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFootSteps
+  footstepSource: {fileID: 252998593}
+  footstepClips:
+  - {fileID: 8300000, guid: 30f67be67f85897439deb168e213c64b, type: 3}
+  - {fileID: 8300000, guid: 8821412444ba5e148b480ef6c77a5a84, type: 3}
+  walkStepInterval: 0.8
+  sprintStepInterval: 0.35
 --- !u!1 &1471085195 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
@@ -15505,6 +15678,8 @@ MonoBehaviour:
   magazineSize: 30
   carriedAmmo: 90
   reloadTime: 2
+  randomOffsetRadius: 2.5
+  offsetChangeInterval: 2
 --- !u!4 &1471085201 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
@@ -16849,7 +17024,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1082271958561512970, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_Layer
@@ -16874,6 +17049,10 @@ PrefabInstance:
     - target: {fileID: 2715566404302941441, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715566404302941441, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2898355158428612036, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}
       propertyPath: m_Layer
@@ -20928,6 +21107,8 @@ MonoBehaviour:
   magazineSize: 30
   carriedAmmo: 90
   reloadTime: 2
+  randomOffsetRadius: 2.5
+  offsetChangeInterval: 2
 --- !u!4 &2006435972 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 402d09b3857c50140aad761e443bc3b8, type: 3}

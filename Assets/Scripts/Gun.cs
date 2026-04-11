@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.Cinemachine;
 
 using UnityEngine;
@@ -47,6 +48,10 @@ public class Gun : MonoBehaviour
     private int maxCarriedAmmo = 120;
     private int headLayer;
     private int bodyLayer;
+
+    private Coroutine _reloadCoroutine;
+    private bool _isReloading = false;
+    [SerializeField]private int _reloadTime = 3; // seconds
 
     private void Start()
     {
@@ -273,5 +278,56 @@ public class Gun : MonoBehaviour
      public int GetMaxAmo()
     {
         return maxAmmo;
+    }
+
+    public void StartReload()
+    {
+        if (_isReloading) return;
+        if (carriedAmmo <= 0) return;
+        if (currentAmmo == maxAmmo) return;
+
+        _isReloading = true;
+        if (_reloadCoroutine != null) StopCoroutine(_reloadCoroutine);
+        _reloadCoroutine = StartCoroutine(ReloadCoroutine());
+    }
+
+    public int GetReloadTime()
+    {
+        return _reloadTime;
+    }
+
+    private IEnumerator ReloadCoroutine()
+    {
+        //_audioSource.PlayOneShot(_reloadSound);
+        float reloadDuration = _reloadTime;
+        yield return new WaitForSeconds(reloadDuration);
+
+        // Apply ammo only if not cancelled
+        int needed = maxAmmo - currentAmmo;
+        int transfer = Mathf.Min(needed, carriedAmmo);
+        currentAmmo += transfer;
+        carriedAmmo -= transfer;
+
+       
+        GameEvents.TriggerAmoCountChanged();
+        _isReloading = false;
+        _reloadCoroutine = null;
+    }
+    public void PlayReloadSound()
+    {
+        _audioSource.PlayOneShot(_reloadSound);
+    }
+
+    public void CancelReload()
+    {
+        if (!_isReloading) return;
+
+        if (_reloadCoroutine != null)
+        {
+            StopCoroutine(_reloadCoroutine);
+            _reloadCoroutine = null;
+        }
+        _isReloading = false;
+        // Optionally play a "reload cancelled" sound or stop any reload audio
     }
 }

@@ -81,7 +81,8 @@ public class Player : MonoBehaviour
 
     private HitReaction hitReaction;
     private int zombieHandLayer;
-    
+    private bool _isReloading;
+    private Coroutine _reloadCoroutine;
     private void Awake()
     {
         _playerControlls = new InputSystem_Actions();
@@ -178,7 +179,8 @@ public class Player : MonoBehaviour
 
     private void OnAimPerformed(InputAction.CallbackContext context)
     {
-        
+        if (_isReloading) CancelReload();
+
         _isAiming = true;
         _currentGun.UpdateAiming(true);
         _crosshairImage.enabled = true;
@@ -218,17 +220,60 @@ public class Player : MonoBehaviour
     {
         // do not reload if in aiming mode
         if(_isAiming) return;
+        if(_isSprinting) return;
 
         if (_currentGun.GetCarriedAmo() <= 0) return;
         if(_currentGun.GetCurrentAmo() == _currentGun.GetMaxAmo()) return;
-        _currentGun.Reload();
+        
         _animator.SetBool("Reload", true);
-        Invoke("CancelRelaod", 3f);
+        _isReloading = true;
+        _currentGun.StartReload();
+        if (_reloadCoroutine != null) StopCoroutine(_reloadCoroutine);
+        _reloadCoroutine = StartCoroutine(ReloadRoutine());
     }
 
-    private void CancelRelaod()
+    public void OnReloadSound()
     {
-      _animator.SetBool("Reload", false);
+        if (_currentGun != null)
+            _currentGun.PlayReloadSound();
+    }
+    private IEnumerator ReloadRoutine()
+    {
+        float reloadTime = _currentGun.GetReloadTime();
+        float elapsed = 0f;
+
+        while (elapsed < reloadTime)
+        {
+            // Cancel reload if player starts sprinting or aiming mid-reload
+            if (_isSprinting || _isAiming)
+            {
+                CancelReload();
+                yield break;
+            }
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // Reload completed successfully
+        
+        _animator.SetBool("Reload", false);
+        _isReloading = false;
+        _reloadCoroutine = null;
+    }
+
+    private void CancelReload()
+    {
+        if (!_isReloading) return;
+
+        if (_reloadCoroutine != null)
+        {
+            StopCoroutine(_reloadCoroutine);
+            _reloadCoroutine = null;
+        }
+
+        _animator.SetBool("Reload", false);
+        _isReloading = false;
+
     }
 
 
@@ -404,6 +449,10 @@ public class Player : MonoBehaviour
     private void OnSprintPerformed(InputAction.CallbackContext context)
     {
         _isSprinting = true;
+        if (_isReloading)
+        {
+            CancelReload();
+        }
     }
 
     private void OnSprintCanceled(InputAction.CallbackContext context)
